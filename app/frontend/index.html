@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinanceTracker</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="brand">FinanceTracker</span>
+</header>
+
+<main id="app">
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <section class="screen" id="screen-dashboard">
+    <div class="balance-card">
+      <div class="balance-label">Total Balance</div>
+      <div class="balance-value" id="balance-value">$0.00</div>
+    </div>
+
+    <h2 class="section-title">Monthly Categories</h2>
+    <div class="chip-row" id="category-chips"></div>
+
+    <h2 class="section-title">Recent Transactions</h2>
+    <div class="txn-list" id="recent-txn-list"></div>
+  </section>
+
+  <!-- ===================== ADD TRANSACTION ===================== -->
+  <section class="screen hidden" id="screen-add">
+    <h2 class="section-title">Add Transaction</h2>
+    <form id="add-txn-form" class="form">
+      <div class="toggle-group">
+        <button type="button" class="toggle-btn active" data-type="expense">Expense</button>
+        <button type="button" class="toggle-btn" data-type="income">Income</button>
+      </div>
+      <input type="hidden" id="txn-type" value="expense">
+
+      <label class="field">
+        <span>Amount</span>
+        <input type="number" step="0.01" min="0.01" id="txn-amount" required>
+      </label>
+
+      <label class="field">
+        <span>Category</span>
+        <select id="txn-category" required>
+          <option value="Groceries">Groceries</option>
+          <option value="Rent">Rent</option>
+          <option value="Transport">Transport</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Health">Health</option>
+          <option value="Salary">Salary</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Merchant / Source</span>
+        <input type="text" id="txn-merchant" required maxlength="100">
+      </label>
+
+      <label class="field">
+        <span>Date</span>
+        <input type="date" id="txn-date" required>
+      </label>
+
+      <label class="field">
+        <span>Note (optional)</span>
+        <input type="text" id="txn-note" maxlength="280">
+      </label>
+
+      <button type="submit" class="primary-btn">Save Transaction</button>
+      <div class="form-status" id="add-status"></div>
+    </form>
+  </section>
+
+  <!-- ===================== TRANSACTIONS LIST ===================== -->
+  <section class="screen hidden" id="screen-transactions">
+    <h2 class="section-title">Transactions</h2>
+    <input type="text" id="txn-search" class="search-input" placeholder="Search merchant or note...">
+    <div class="chip-row" id="filter-chips"></div>
+    <div class="txn-list" id="all-txn-list"></div>
+  </section>
+
+  <!-- ===================== BUDGET ===================== -->
+  <section class="screen hidden" id="screen-budget">
+    <h2 class="section-title">Budget</h2>
+    <div id="budget-list"></div>
+
+    <h3 class="section-title small">Set / Update Budget</h3>
+    <form id="budget-form" class="form">
+      <label class="field">
+        <span>Category</span>
+        <select id="budget-category" required>
+          <option value="Groceries">Groceries</option>
+          <option value="Rent">Rent</option>
+          <option value="Transport">Transport</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Health">Health</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Monthly Limit</span>
+        <input type="number" step="0.01" min="0.01" id="budget-limit" required>
+      </label>
+      <button type="submit" class="primary-btn">Save Budget</button>
+    </form>
+  </section>
+
+  <!-- ===================== REPORTS ===================== -->
+  <section class="screen hidden" id="screen-reports">
+    <h2 class="section-title">Financial Reports</h2>
+    <div class="chart-card">
+      <h3>Spending Distribution</h3>
+      <canvas id="chart-category"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Spending Trend</h3>
+      <canvas id="chart-trend"></canvas>
+    </div>
+    <div id="top-categories"></div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-screen="dashboard">Dashboard</button>
+  <button class="nav-btn" data-screen="add">Add</button>
+  <button class="nav-btn" data-screen="transactions">Transactions</button>
+  <button class="nav-btn" data-screen="budget">Budget</button>
+  <button class="nav-btn" data-screen="reports">Reports</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
