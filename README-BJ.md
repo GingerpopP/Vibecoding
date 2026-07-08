@@ -24,7 +24,7 @@ broker):
    services can verify tokens using only the public key, never a
    shared secret. Hash passwords with bcrypt.
 
-2. Game Service (port 8002): a real Blackjack engine -- 6-deck shoe,
+2. Game Service (port 8002): a real Blackjack engine. 6-deck shoe,
    dealer plays standard rules (hit to 17, stand on soft 17), player
    can hit or stand. On every player action, check the decision
    against a standard Basic Strategy table (hard totals, soft totals,
@@ -42,6 +42,19 @@ Keep each service in its own folder, runnable as a separate local
 process (no Docker). Verify the Basic Strategy table against known
 reference cases before trusting it.
 ```
+
+Verify this Basic Strategy table against known textbook reference
+cases (e.g. Hard 16 vs Dealer 10, Soft 18 vs Dealer 6, Pair 8-8)
+before trusting it in the engine.
+
+A correct player decision is being logged as incorrect. Trace through
+the comparison logic between the Basic Strategy output and the
+simplified hit/stand action set, and find where the mismatch happens.
+
+The curl commands are too long and unreadable in the terminal. Build
+a small interactive Python CLI client that logs in once, then lets
+the user just type 'h' or 's' to play rounds, showing cards, count,
+and decision feedback after each action.
 
 ## Lokal starten (Windows/PowerShell)
 

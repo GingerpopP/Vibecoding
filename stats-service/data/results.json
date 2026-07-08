@@ -26,5 +26,96 @@
     "player_total": 11,
     "dealer_total": 18,
     "true_count": 0.5
+  },
+  {
+    "username": "Milan",
+    "result": "lose",
+    "player_total": 23,
+    "dealer_total": 17,
+    "true_count": 0.5
+  },
+  {
+    "username": "Milan",
+    "result": "lose",
+    "player_total": 29,
+    "dealer_total": 15,
+    "true_count": 0.2
+  },
+  {
+    "username": "Milan",
+    "result": "blackjack",
+    "player_total": 21,
+    "dealer_total": 13,
+    "true_count": -0.2
+  },
+  {
+    "username": "Nicht Milan",
+    "result": "win",
+    "player_total": 18,
+    "dealer_total": 24,
+    "true_count": 0.3
+  },
+  {
+    "username": "Nicht Milan",
+    "result": "win",
+    "player_total": 20,
+    "dealer_total": 24,
+    "true_count": 0.0
+  },
+  {
+    "username": "Nicht Milan",
+    "result": "push",
+    "player_total": 18,
+    "dealer_total": 18,
+    "true_count": 0.4
+  },
+  {
+    "username": "Nicht Milan",
+    "result": "blackjack",
+    "player_total": 21,
+    "dealer_total": 7,
+    "true_count": 0.4
+  },
+  {
+    "username": "Nicht Milan",
+    "result": "lose",
+    "player_total": 18,
+    "dealer_total": 21,
+    "true_count": 0.4
+  },
+  {
+    "username": "Nicht Milan",
+    "result": "lose",
+    "player_total": 15,
+    "dealer_total": 20,
+    "true_count": 0.2
+  },
+  {
+    "username": "Nicht Milan",
+    "result": "win",
+    "player_total": 18,
+    "dealer_total": 26,
+    "true_count": -0.2
+  },
+  {
+    "username": "Nicht Milan",
+    "result": "push",
+    "player_total": 18,
+    "dealer_total": 18,
+    "true_count": -0.6
+  },
+  {
+    "username": "Nicht Milan",
+    "result": "win",
+    "player_total": 19,
+    "dealer_total": 22,
+    "true_count": 0.4
+  },
+  {
+    "username": "Nicht Milan",
+    "result": "lose",
+    "player_total": 15,
+    "dealer_total": 21,
+    "true_count": 0.6
   }
 ]
