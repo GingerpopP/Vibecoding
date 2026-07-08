@@ -117,5 +117,47 @@
     "player_total": 15,
     "dealer_total": 21,
     "true_count": 0.6
+  },
+  {
+    "username": "Milan",
+    "result": "lose",
+    "player_total": 23,
+    "dealer_total": 12,
+    "true_count": 0.0
+  },
+  {
+    "username": "Milan",
+    "result": "lose",
+    "player_total": 12,
+    "dealer_total": 19,
+    "true_count": 0.3
+  },
+  {
+    "username": "Milan",
+    "result": "push",
+    "player_total": 20,
+    "dealer_total": 20,
+    "true_count": 0.2
+  },
+  {
+    "username": "Milan",
+    "result": "win",
+    "player_total": 12,
+    "dealer_total": 22,
+    "true_count": 0.4
+  },
+  {
+    "username": "Milan",
+    "result": "lose",
+    "player_total": 16,
+    "dealer_total": 18,
+    "true_count": 1.5
+  },
+  {
+    "username": "Milan",
+    "result": "lose",
+    "player_total": 13,
+    "dealer_total": 20,
+    "true_count": 1.3
   }
 ]

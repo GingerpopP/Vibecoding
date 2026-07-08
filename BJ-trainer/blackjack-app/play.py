@@ -15,13 +15,28 @@ STATS_URL = "http://127.0.0.1:8003"
 
 
 def login_or_register(username: str, password: str) -> str:
-    """Versucht Login; falls User nicht existiert, registriert automatisch."""
-    resp = requests.post(f"{AUTH_URL}/login", json={"username": username, "password": password})
-    if resp.status_code == 401:
-        print(f"User '{username}' nicht gefunden -- registriere neu...")
-        reg = requests.post(f"{AUTH_URL}/register", json={"username": username, "password": password})
+    """Versucht Login; falls User nicht existiert oder Login fehlschlägt, registriert neu."""
+    payload = {"username": username, "password": password}
+    
+    # 1. Versuch: Direkt einloggen
+    resp = requests.post(f"{AUTH_URL}/login", json=payload)
+    
+    # Wenn User nicht existiert oder falsche Credentials (401 oder 404)
+    if resp.status_code in (401, 404):
+        print(f"User '{username}' konnte nicht eingeloggt werden -- registriere neu...")
+        # Registrierung abschicken
+        reg = requests.post(f"{AUTH_URL}/register", json=payload)
+        
+        if reg.status_code == 409:
+            print("❌ Fehler: Passwort falsch für diesen existierenden User.")
+            raise HTTPException("Wrong password")
+            
         reg.raise_for_status()
-        resp = requests.post(f"{AUTH_URL}/login", json={"username": username, "password": password})
+        print("✓ Registrierung erfolgreich! Logge ein...")
+        
+        # Nach Registrierung erneut einloggen
+        resp = requests.post(f"{AUTH_URL}/login", json=payload)
+        
     resp.raise_for_status()
     return resp.json()["access_token"]
 
