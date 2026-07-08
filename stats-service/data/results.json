@@ -1,0 +1,30 @@
+[
+  {
+    "username": "Milan",
+    "result": "lose",
+    "player_total": 23,
+    "dealer_total": 9,
+    "true_count": 0.0
+  },
+  {
+    "username": "Milan",
+    "result": "lose",
+    "player_total": 16,
+    "dealer_total": 21,
+    "true_count": 0.0
+  },
+  {
+    "username": "Milan",
+    "result": "win",
+    "player_total": 19,
+    "dealer_total": 18,
+    "true_count": 0.4
+  },
+  {
+    "username": "Milan",
+    "result": "lose",
+    "player_total": 11,
+    "dealer_total": 18,
+    "true_count": 0.5
+  }
+]
